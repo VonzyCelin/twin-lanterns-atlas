@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns Atlas — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Twin Lanterns <span>Atlas</span></h1>
+      <p>16 painted scenes · 192 differences · one sharp eye</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="btn-atlas" class="chip-btn" type="button">🗺 Atlas</button>
+    <button id="btn-daily" class="chip-btn" type="button">📅 Daily Seed</button>
+    <button id="btn-sound" class="chip-btn" type="button" aria-pressed="true">🔊 Sound</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ ATLAS / SCENE SELECT ============ -->
+  <section id="screen-atlas" class="screen">
+    <div class="atlas-head">
+      <div>
+        <h2>The Atlas</h2>
+        <p id="atlas-summary">Chart every scene. Earn up to ★★★ in each.</p>
+      </div>
+      <div class="journal" id="journal" aria-label="Journal progress"></div>
+    </div>
+    <div class="mode-row" role="radiogroup" aria-label="Game mode">
+      <button class="mode-card" data-mode="relaxed" type="button">
+        <strong>🌿 Relaxed</strong><span>No clock · 5 hints · gentle misclicks</span>
+      </button>
+      <button class="mode-card" data-mode="timed" type="button">
+        <strong>⏱ Timed</strong><span>3:00 countdown · time bonus · 3 hints</span>
+      </button>
+      <button class="mode-card" data-mode="expert" type="button">
+        <strong>🎯 Expert</strong><span>No hints · tight hit-zones · heavy penalties</span>
+      </button>
+      <button class="mode-card" data-mode="daily" type="button">
+        <strong>📅 Daily Seed</strong><span>Same puzzle for everyone, today only</span>
+      </button>
+    </div>
+    <div id="scene-grid"></div>
+    <p class="howto">
+      How to play: the two paintings look identical — they are not. Click every spot that
+      differs (either panel works). Hold <kbd>B</kbd> to blink-compare, press <kbd>H</kbd> for a
+      hint, <kbd>M</kbd> for the magnifier, arrow keys + <kbd>Enter</kbd> to play by keyboard.
+      Chain finds without a misclick to build your combo multiplier.
+    </p>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen hidden">
+    <div id="hud">
+      <div class="hud-left">
+        <button id="btn-back" class="chip-btn" type="button">← Atlas</button>
+        <div class="hud-title">
+          <h2 id="hud-scene">Scene</h2>
+          <p id="hud-sub"></p>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div id="remaining-wrap">
+          <span id="remaining">12</span>
+          <small>differences left</small>
+        </div>
+        <div id="dots" aria-hidden="true"></div>
+      </div>
+      <div class="hud-right">
+        <div class="stat"><small>SCORE</small><strong id="stat-score">0</strong></div>
+        <div class="stat"><small>COMBO</small><strong id="stat-combo">×1</strong></div>
+        <div class="stat"><small id="stat-clock-label">TIME</small><strong id="stat-clock">0:00</strong></div>
+        <div class="stat"><small>MODE</small><strong id="stat-mode">Relaxed</strong></div>
+      </div>
+    </div>
+
+    <div id="stage">
+      <figure class="panel-wrap">
+        <canvas id="panel-a" width="800" height="600"></canvas>
+        <figcaption>Original</figcaption>
+      </figure>
+      <div id="stage-mid" aria-hidden="true"><span>≠</span></div>
+      <figure class="panel-wrap">
+        <canvas id="panel-b" width="800" height="600"></canvas>
+        <figcaption id="caption-b">Twin — spot the changes</figcaption>
+      </figure>
+      <div id="lens" class="hidden"><canvas id="lens-canvas" width="220" height="220"></canvas></div>
+      <div id="toast" class="hidden" role="status"></div>
+    </div>
+
+    <div id="toolbar">
+      <button id="btn-hint" class="tool-btn" type="button">💡 Hint <span id="hint-count"></span> <kbd>H</kbd></button>
+      <button id="btn-blink" class="tool-btn" type="button">👁 Hold to Blink-Compare <kbd>B</kbd></button>
+      <button id="btn-lens" class="tool-btn" type="button" aria-pressed="false">🔍 Magnifier <kbd>M</kbd></button>
+      <button id="btn-restart" class="tool-btn" type="button">↺ Restart scene</button>
+      <span id="toolbar-note"></span>
+    </div>
+  </section>
+</main>
+
+<!-- ============ WIN / BREAKDOWN ============ -->
+<div id="overlay" class="hidden" role="dialog" aria-modal="true">
+  <div id="overlay-card">
+    <div id="overlay-stars">★★★</div>
+    <h2 id="overlay-title">Scene complete!</h2>
+    <p id="overlay-sub"></p>
+    <table id="breakdown"></table>
+    <div id="overlay-actions">
+      <button id="btn-next" class="primary-btn" type="button">Next scene →</button>
+      <button id="btn-replay" class="chip-btn" type="button">↺ Replay</button>
+      <button id="btn-overlay-atlas" class="chip-btn" type="button">🗺 Atlas</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Twin Lanterns Atlas · painted entirely in code on canvas · works offline · progress saved in your browser</p>
+</footer>
+
+<script src="game.js"></script>
+</body>
+</html>
